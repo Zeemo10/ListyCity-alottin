@@ -56,10 +56,20 @@ public class CityListTest {
 
     @Test
     void testDeleteCity() {
-
+        CityList cityList = mockCityList();
+        City city = new City("Regina", "Saskatchewan");
+        cityList.add(city);
+        assertTrue(cityList.hasCity(city));
+        cityList.delete(city);
+        assertFalse(cityList.hasCity(city));
     }
+
     @Test
     void testCountCities() {
         CityList cityList = mockCityList();
+        assertEquals(1, cityList.countCities());
+        City city = new City("Regina", "Saskatchewan");
+        cityList.add(city);
+        assertEquals(2, cityList.countCities());
     }
 }
