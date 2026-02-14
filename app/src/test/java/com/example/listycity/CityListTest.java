@@ -65,6 +65,19 @@ public class CityListTest {
     }
 
     @Test
+    void testDeleteCityException() {
+        CityList cityList = mockCityList();
+        City city = new City("Regina", "Saskatchewan");
+        cityList.add(city);
+        assertTrue(cityList.hasCity(city));
+        cityList.delete(city);
+        assertFalse(cityList.hasCity(city));
+        assertThrows(IllegalArgumentException.class, () -> {
+            cityList.delete(city);
+        });
+    }
+
+    @Test
     void testCountCities() {
         CityList cityList = mockCityList();
         assertEquals(1, cityList.countCities());
